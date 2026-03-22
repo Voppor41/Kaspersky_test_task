@@ -1,0 +1,17 @@
+
+.venv/
+venv/
+env/
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.idea/
+.vscode/
+
+temp_uploads/
+reports/*.xlsx
+!reports/.gitkeep
+
+.env
