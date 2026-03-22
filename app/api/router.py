@@ -6,6 +6,7 @@ from tasks.report_tasks import process_report_task
 from core.config import settings
 from infra.celery_app import celery_app
 from docx import Document
+import aiofiles
 
 api_router = APIRouter(prefix="/public/report")
 
@@ -21,9 +22,9 @@ async def export_report(file: UploadFile = File(...)):
     input_path = os.path.join(settings.UPLOAD_DIR, f"{task_id}{file_ext}")
     output_path = os.path.join("reports", f"report_{task_id}.xlsx")
 
-    with open(input_path, "wb") as buffer:
+    with aiofiles.open(input_path, "wb") as buffer:
         content = await file.read()
-        buffer.write(content)
+        await buffer.write(content)
 
     task = process_report_task.delay(input_path, output_path)
 
